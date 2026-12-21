@@ -11,7 +11,9 @@ export type { PdfOptions } from './pdf/models/PdfOptions.js';
 export type { IPdfEngine } from './pdf/contracts/IPdfEngine.js';
 
 // Importers and column mapping
-export type { ImportResult, ImportOptions, ImportRow } from './importers/index.js';
+export type { ImportResult } from './importers/models/ImportResult.js';
+export type { ImportOptions } from './importers/models/ImportOptions.js';
+export type { ImportRow } from './importers/models/ImportRow.js';
 export type { IDataImporter } from './importers/contracts/IDataImporter.js';
 export type { HeaderMapping, HeaderNormalizationOptions } from './importers/HeaderMappingEngine.js';
 export { normalizeHeaders, resolveHeaderName } from './importers/HeaderMappingEngine.js';

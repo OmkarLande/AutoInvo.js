@@ -36,16 +36,13 @@ export class PuppeteerPdfEngine implements IPdfEngine {
                 timeout: options?.timeout ?? 30000
             });
 
-            // Convert Uint8Array to Buffer as page.pdf returns Uint8Array in newer puppeteer versions
             return Buffer.from(pdfBuffer);
         } catch (error) {
             const message = error instanceof Error ? error.message : String(error);
             throw new PdfGenerationException(`Failed to generate PDF using Puppeteer: ${message}`, error);
         } finally {
             if (page && !page.isClosed()) {
-                await page.close().catch(() => {
-                    // Ignore errors during page close
-                });
+                await page.close().catch(() => undefined);
             }
         }
     }

@@ -35,14 +35,4 @@ export interface PdfOptions {
      * @default 30000
      */
     timeout?: number;
-
-    /**
-     * PDF metadata.
-     */
-    metadata?: {
-        title?: string;
-        author?: string;
-        subject?: string;
-        keywords?: string[];
-    };
 }

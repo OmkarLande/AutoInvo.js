@@ -1,0 +1,14 @@
+secrets: [NPM_TOKEN]
+test:
+  image: node:22
+  command: npx puppeteer browsers install chrome --install-deps && npm run typecheck && AUTOINVO_CHROME_NO_SANDBOX=1 npm test
+stages:
+  - name: Build package
+    image: node:22
+    run: npm ci && npm run build && npm pack --dry-run
+    timeout: 10m
+  - test
+  - name: Publish
+    image: node:22
+    run: if npm view "autoinvo@$(node -p 'require("./package.json").version')" version >/dev/null 2>&1; then echo "Version already on npm, nothing to publish"; else npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN" && npm publish --access public; fi
+    timeout: 10m

@@ -72,7 +72,6 @@ export class XlsxImporter implements IDataImporter {
             const rows: ImportRow[] = [];
             for (let i = 1; i < rawData.length; i++) {
                 const rowArray = rawData[i];
-                // skip completely empty arrays
                 if (!rowArray || rowArray.length === 0) continue;
                 
                 const rowObject: ImportRow = {};

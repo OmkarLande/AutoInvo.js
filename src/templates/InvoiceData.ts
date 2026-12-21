@@ -35,6 +35,9 @@ export interface InvoiceData {
         date?: string;
         dueDate?: string;
         poNumber?: string;
+        poReference?: string;
+        purchaseOrder?: string;
+        clientReference?: string;
         status?: string;
         paymentMethod?: string;
         notes?: string;

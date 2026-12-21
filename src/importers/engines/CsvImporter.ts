@@ -11,10 +11,7 @@ export class CsvImporter implements IDataImporter {
         let csvString: string;
         
         if (Buffer.isBuffer(source)) {
-            const encoding = (options?.encoding === 'utf16' || options?.encoding === 'latin1') 
-                ? options.encoding 
-                : 'utf8';
-            csvString = source.toString(encoding as BufferEncoding);
+            csvString = source.toString(options?.encoding ?? 'utf8');
         } else {
             csvString = source;
         }
@@ -24,13 +21,14 @@ export class CsvImporter implements IDataImporter {
                 header: false,
                 skipEmptyLines: true,
                 delimiter: options?.delimiter,
-                newline: options?.newline as "\r" | "\n" | "\r\n" | undefined,
+                newline: options?.newline,
                 quoteChar: options?.quoteChar,
                 escapeChar: options?.escapeChar,
                 complete: (results) => {
                     try {
                         if (results.errors && results.errors.length > 0) {
-                            const fatalError = results.errors.find(e => e.type !== 'FieldMismatch');
+                            // Not fatal: FieldMismatch (rows with fewer/more cells) and Delimiter (single-column file, Papa uses ',').
+                            const fatalError = results.errors.find(e => e.type !== 'FieldMismatch' && e.type !== 'Delimiter');
                             if (fatalError) {
                                 throw new ImportError(`CSV Parsing Error: ${fatalError.message}`);
                             }
