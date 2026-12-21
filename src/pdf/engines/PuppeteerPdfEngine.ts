@@ -24,7 +24,7 @@ export class PuppeteerPdfEngine implements IPdfEngine {
             page = await browser.newPage();
 
             await page.setContent(html, {
-                waitUntil: 'networkidle0',
+                waitUntil: 'load',
                 timeout: options?.timeout ?? 30000
             });
 
@@ -39,7 +39,8 @@ export class PuppeteerPdfEngine implements IPdfEngine {
             // Convert Uint8Array to Buffer as page.pdf returns Uint8Array in newer puppeteer versions
             return Buffer.from(pdfBuffer);
         } catch (error) {
-            throw new PdfGenerationException('Failed to generate PDF using Puppeteer.', error);
+            const message = error instanceof Error ? error.message : String(error);
+            throw new PdfGenerationException(`Failed to generate PDF using Puppeteer: ${message}`, error);
         } finally {
             if (page && !page.isClosed()) {
                 await page.close().catch(() => {

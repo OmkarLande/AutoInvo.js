@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Invoice - Minimal Design</title>
-    <link rel="stylesheet" href="../src/styles/invoice-minimal.css">
+    <link rel="stylesheet" href="styles/invoice-minimal.css">
 </head>
 <body>
     <div class="invoice-container">
@@ -73,30 +73,14 @@
                 </tr>
             </thead>
             <tbody>
+                {{#each items}}
                 <tr>
-                    <td>Web Design Services - Homepage</td>
-                    <td class="col-qty text-right">1</td>
-                    <td class="col-price text-right">$1,500.00</td>
-                    <td class="col-amount text-right">$1,500.00</td>
+                    <td>{{description}}</td>
+                    <td class="col-qty text-right">{{quantity}}</td>
+                    <td class="col-price text-right">{{unitPrice}}</td>
+                    <td class="col-amount text-right">{{amount}}</td>
                 </tr>
-                <tr>
-                    <td>Frontend Development</td>
-                    <td class="col-qty text-right">40</td>
-                    <td class="col-price text-right">$75.00</td>
-                    <td class="col-amount text-right">$3,000.00</td>
-                </tr>
-                <tr>
-                    <td>Database Setup & Configuration</td>
-                    <td class="col-qty text-right">8</td>
-                    <td class="col-price text-right">$100.00</td>
-                    <td class="col-amount text-right">$800.00</td>
-                </tr>
-                <tr>
-                    <td>Testing & QA</td>
-                    <td class="col-qty text-right">16</td>
-                    <td class="col-price text-right">$60.00</td>
-                    <td class="col-amount text-right">$960.00</td>
-                </tr>
+                {{/each}}
             </tbody>
         </table>
 
@@ -105,15 +89,15 @@
             <div class="totals-table">
                 <div class="total-row">
                     <span>Subtotal:</span>
-                    <span class="amount">$6,260.00</span>
+                    <span class="amount">{{totals.subtotal}}</span>
                 </div>
                 <div class="total-row">
-                    <span>Tax (10%):</span>
-                    <span class="amount">$626.00</span>
+                    <span>Tax ({{totals.taxRate}}):</span>
+                    <span class="amount">{{totals.tax}}</span>
                 </div>
                 <div class="total-row final">
                     <span>TOTAL DUE:</span>
-                    <span class="amount">$6,886.00</span>
+                    <span class="amount">{{totals.total}}</span>
                 </div>
             </div>
         </div>
@@ -121,7 +105,7 @@
         <!-- Notes -->
         <div class="notes">
             <div class="notes-title">Payment Terms & Notes:</div>
-            <p>Thank you for your business! Please remit payment by the due date. Payment methods accepted: wire transfer, check, or credit card. Late payments subject to 1.5% monthly interest charge.</p>
+            <p>{{invoice.notes}}</p>
         </div>
 
         <!-- Footer -->

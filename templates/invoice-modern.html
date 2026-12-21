@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Invoice - Modern Design</title>
-    <link rel="stylesheet" href="/src/styles/invoice-modern.css">
+    <link rel="stylesheet" href="styles/invoice-modern.css">
 </head>
 <body>
     <div class="invoice-container">
@@ -77,36 +77,14 @@
                 </tr>
             </thead>
             <tbody>
+                {{#each items}}
                 <tr>
-                    <td>Brand Identity Design Package</td>
-                    <td class="col-qty text-right">1</td>
-                    <td class="col-price text-right">$2,500.00</td>
-                    <td class="col-amount text-right">$2,500.00</td>
+                    <td>{{description}}</td>
+                    <td class="col-qty text-right">{{quantity}}</td>
+                    <td class="col-price text-right">{{unitPrice}}</td>
+                    <td class="col-amount text-right">{{amount}}</td>
                 </tr>
-                <tr>
-                    <td>Website Design & Development</td>
-                    <td class="col-qty text-right">60</td>
-                    <td class="col-price text-right">$80.00</td>
-                    <td class="col-amount text-right">$4,800.00</td>
-                </tr>
-                <tr>
-                    <td>Content Strategy & SEO Optimization</td>
-                    <td class="col-qty text-right">12</td>
-                    <td class="col-price text-right">$120.00</td>
-                    <td class="col-amount text-right">$1,440.00</td>
-                </tr>
-                <tr>
-                    <td>User Testing & Refinement</td>
-                    <td class="col-qty text-right">10</td>
-                    <td class="col-price text-right">$95.00</td>
-                    <td class="col-amount text-right">$950.00</td>
-                </tr>
-                <tr>
-                    <td>Deployment & Launch Support</td>
-                    <td class="col-qty text-right">5</td>
-                    <td class="col-price text-right">$150.00</td>
-                    <td class="col-amount text-right">$750.00</td>
-                </tr>
+                {{/each}}
             </tbody>
         </table>
 
@@ -115,15 +93,15 @@
             <div class="totals-table">
                 <div class="total-row subtotal">
                     <span>Subtotal</span>
-                    <span class="amount">$10,440.00</span>
+                    <span class="amount">{{totals.subtotal}}</span>
                 </div>
                 <div class="total-row tax">
-                    <span>Sales Tax (8.625%)</span>
-                    <span class="amount">$900.27</span>
+                    <span>Sales Tax ({{totals.taxRate}})</span>
+                    <span class="amount">{{totals.tax}}</span>
                 </div>
                 <div class="total-row final">
                     <span class="label">Total Due</span>
-                    <span class="amount">$11,340.27</span>
+                    <span class="amount">{{totals.total}}</span>
                 </div>
             </div>
         </div>
@@ -132,15 +110,13 @@
         <div class="notes-section">
             <div class="notes-title">Terms & Notes</div>
             <div class="notes">
-                <strong>Payment Terms:</strong> Net 30 days from invoice date<br>
-                <strong>Banking Details:</strong> Wire transfers preferred. Please reference invoice number with payment.<br><br>
-                Thank you for choosing TechVision Labs! We appreciate your business and look forward to our continued partnership. If you have any questions about this invoice, please don't hesitate to contact us.
+                {{invoice.notes}}
             </div>
         </div>
 
         <!-- Footer -->
         <div class="footer">
-            <p>© 2024 TechVision Labs. All rights reserved.</p>
+            <p>© {{company.name}}. All rights reserved.</p>
         </div>
     </div>
 </body>

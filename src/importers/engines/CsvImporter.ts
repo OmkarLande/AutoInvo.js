@@ -49,7 +49,8 @@ export class CsvImporter implements IDataImporter {
                         let headers: string[];
                         try {
                             headers = normalizeHeaders(rawHeaders, {
-                                customHeaderMap: options?.customHeaderMap
+                                customHeaderMap: options?.customHeaderMap,
+                                useDefaultAliases: options?.mapHeaders
                             });
                         } catch (error) {
                             if (error instanceof Error) {

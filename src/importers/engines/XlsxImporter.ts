@@ -51,8 +51,10 @@ export class XlsxImporter implements IDataImporter {
 
             let headers: string[];
             try {
-                headers = normalizeHeaders(rawHeaders.map((h) => (h === undefined || h === null ? '' : String(h))), {
-                    customHeaderMap: options?.customHeaderMap
+                // Array.from (not .map) so sparse cells from sheet_to_json become '' instead of holes.
+                headers = normalizeHeaders(Array.from(rawHeaders, (h) => (h === undefined || h === null ? '' : String(h))), {
+                    customHeaderMap: options?.customHeaderMap,
+                    useDefaultAliases: options?.mapHeaders
                 });
             } catch (error) {
                 if (error instanceof Error) {

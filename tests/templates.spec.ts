@@ -70,7 +70,7 @@ describe('Invoice Templates', () => {
 
     it('template files exist and reference external CSS files', () => {
         const templatesDir = path.resolve(__dirname, '..', 'templates');
-        const stylesDir = path.resolve(__dirname, '..', 'src', 'styles');
+        const stylesDir = path.resolve(__dirname, '..', 'templates', 'styles');
 
         for (const t of templates) {
             const filePath = path.join(templatesDir, t.file);
@@ -93,7 +93,7 @@ describe('Invoice Templates', () => {
         for (const t of templates) {
             const filePath = path.join(templatesDir, t.file);
             const html = fs.readFileSync(filePath, 'utf8');
-            const inlinedHtml = inlineCss(html, path.resolve(__dirname, '..'));
+            const inlinedHtml = inlineCss(html, templatesDir);
 
             const buffer = await autoinvo.generatePdf(inlinedHtml, { timeout: 20000 });
             expect(buffer).toBeInstanceOf(Buffer);
@@ -106,7 +106,7 @@ describe('Invoice Templates', () => {
         const templatesDir = path.resolve(__dirname, '..', 'templates');
         const filePath = path.join(templatesDir, 'invoice-minimal.html');
         const templateHtml = fs.readFileSync(filePath, 'utf8');
-        const inlinedTemplateHtml = inlineCss(templateHtml, path.resolve(__dirname, '..'));
+        const inlinedTemplateHtml = inlineCss(templateHtml, templatesDir);
 
         const autoinvo = new AutoInvo();
         const buffer = await autoinvo.generatePdfFromTemplate(inlinedTemplateHtml, sampleData, { timeout: 20000 });

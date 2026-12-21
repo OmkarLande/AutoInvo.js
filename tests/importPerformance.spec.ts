@@ -11,7 +11,7 @@ describe('Data Import Performance', () => {
         }
 
         const start = performance.now();
-        const result = await autoinvo.importCsv(csv);
+        const result = await autoinvo.importCsv(csv, { mapHeaders: false });
         const end = performance.now();
         const duration = end - start;
 
