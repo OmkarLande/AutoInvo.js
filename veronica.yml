@@ -1,7 +1,7 @@
 secrets: [NPM_TOKEN]
 test:
   image: node:22
-  command: npx puppeteer browsers install chrome --install-deps && npm run typecheck && AUTOINVO_CHROME_NO_SANDBOX=1 npm test
+  command: apt-get update && npx puppeteer browsers install chrome --install-deps && npm run typecheck && AUTOINVO_CHROME_NO_SANDBOX=1 npm test
 stages:
   - name: Build package
     image: node:22
