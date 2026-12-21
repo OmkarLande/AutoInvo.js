@@ -2,13 +2,14 @@
 
 Invoice generation for Node.js. Import line items from CSV or Excel, map any column names to standard
 keys, fill one of three print-ready invoice templates, and get the PDF back as a `Buffer`. Everything
-runs in memory. Written in TypeScript, works with ESM and CommonJS.
+runs in memory. Works with **TypeScript and JavaScript**, ESM and CommonJS.
 
 > **Status: 0.1.0 (alpha).** Saving to disk and email delivery are planned for 1.2.0.
 > Using Python? See [AutoInvo](https://github.com/OmkarLande/AutoInvo).
 
 - [Install](#install)
 - [Quick start](#quick-start)
+- [TypeScript](#typescript)
 - [Importing data](#importing-data)
 - [Column mapping](#column-mapping)
 - [Templates](#templates)
@@ -53,6 +54,30 @@ await autoinvo.close();
 CommonJS: `const { AutoInvo } = require('autoinvo');`
 
 A complete script that reads items from a CSV is in [examples/generate-invoice.mjs](examples/generate-invoice.mjs).
+
+## TypeScript
+
+The package is written in TypeScript and ships its own type declarations, so no `@types` package is
+needed. Every option, result and error is typed:
+
+```ts
+import {
+    AutoInvo,
+    type InvoiceData,
+    type BuiltInTemplate,
+    type ImportOptions,
+    type ImportResult,
+    type PdfOptions,
+} from 'autoinvo';
+
+const data: InvoiceData = { invoice: { number: 'INV-0001' }, items: [] };
+const template: BuiltInTemplate = 'corporate';   // 'minimal' | 'modern' | 'corporate'
+const pdf: Buffer = await new AutoInvo().generateInvoice(template, data);
+```
+
+Exported types: `InvoiceData`, `InvoiceLineItem`, `InvoiceParty`, `BuiltInTemplate`, `PdfOptions`,
+`IPdfEngine`, `ImportOptions`, `ImportResult`, `ImportRow`, `IDataImporter`, `HeaderMapping`,
+`HeaderNormalizationOptions`.
 
 ## Importing data
 
