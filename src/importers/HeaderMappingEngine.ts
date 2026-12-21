@@ -2,6 +2,8 @@ export type HeaderMapping = Record<string, string>;
 
 export interface HeaderNormalizationOptions {
     customHeaderMap?: HeaderMapping;
+    /** Apply the built-in aliases (e.g. "Qty" -> "quantity"). Defaults to true. */
+    useDefaultAliases?: boolean;
 }
 
 const STANDARD_HEADER_ALIASES: Record<string, string[]> = {
@@ -28,7 +30,6 @@ const STANDARD_HEADER_ALIASES: Record<string, string[]> = {
         'unit cost',
         'price',
         'rate',
-        'unitprice',
         'unitprice',
         'cost'
     ],
@@ -243,7 +244,8 @@ export function normalizeHeaders(rawHeaders: readonly string[], options?: Header
         }
 
         const lookupKey = normalizeLookupKey(trimmedHeader);
-        const fixedHeader = customLookup[lookupKey] ?? DEFAULT_ALIAS_LOOKUP[lookupKey] ?? trimmedHeader;
+        const defaultHeader = options?.useDefaultAliases === false ? undefined : DEFAULT_ALIAS_LOOKUP[lookupKey];
+        const fixedHeader = customLookup[lookupKey] ?? defaultHeader ?? trimmedHeader;
         const normalizedDuplicateKey = fixedHeader.trim().toLowerCase();
 
         if (dedupe.has(normalizedDuplicateKey)) {

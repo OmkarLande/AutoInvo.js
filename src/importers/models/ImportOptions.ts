@@ -7,7 +7,10 @@ export interface ImportOptions {
     newline?: string;
     quoteChar?: string;
     escapeChar?: string;
+    /** Your own header -> standard key mappings. These win over the built-in aliases. */
     customHeaderMap?: HeaderMapping;
+    /** Map common header names to standard keys (e.g. "Qty" -> "quantity"). Defaults to true. */
+    mapHeaders?: boolean;
 
     // XLSX Options
     sheetIndex?: number;

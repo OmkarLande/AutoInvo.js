@@ -17,7 +17,7 @@ export class PdfService {
      * @throws {PdfGenerationException} If the HTML is empty or generation fails.
      */
     public async generate(html: string, options?: PdfOptions): Promise<Buffer> {
-        if (!html.trim()) {
+        if (typeof html !== 'string' || !html.trim()) {
             throw new PdfGenerationException('HTML content cannot be empty.');
         }
 
@@ -29,6 +29,14 @@ export class PdfService {
             ...options
         };
 
-        return this.engine.generate(html, defaultOptions);
+        try {
+            return await this.engine.generate(html, defaultOptions);
+        } catch (error) {
+            if (error instanceof PdfGenerationException) {
+                throw error;
+            }
+            const message = error instanceof Error ? error.message : String(error);
+            throw new PdfGenerationException(`PDF engine failed: ${message}`, error);
+        }
     }
 }

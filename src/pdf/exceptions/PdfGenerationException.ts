@@ -1,18 +1,12 @@
+import { AutoInvoError } from '../../errors/AutoInvoError.js';
+
 /**
  * Exception thrown when PDF generation fails.
+ * The underlying cause, if any, is available on `originalError`.
  */
-export class PdfGenerationException extends Error {
-    /**
-     * The original error that caused the exception, if any.
-     */
-    public readonly originalError?: unknown;
-
+export class PdfGenerationException extends AutoInvoError {
     constructor(message: string, originalError?: unknown) {
-        super(message);
+        super(message, originalError);
         this.name = 'PdfGenerationException';
-        this.originalError = originalError;
-
-        // Ensure prototype chain is maintained when extending Error in TS/JS
-        Object.setPrototypeOf(this, new.target.prototype);
     }
 }

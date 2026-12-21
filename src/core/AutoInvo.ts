@@ -2,7 +2,9 @@ import { IPdfEngine } from '../pdf/contracts/IPdfEngine.js';
 import { PdfOptions } from '../pdf/models/PdfOptions.js';
 import { PuppeteerPdfEngine } from '../pdf/engines/PuppeteerPdfEngine.js';
 import { PdfService } from '../pdf/PdfService.js';
-import { renderTemplate } from '../templates/TemplateRenderer.js';
+import { BuiltInTemplate, loadBuiltInTemplate, renderTemplate } from '../templates/TemplateRenderer.js';
+import { InvoiceData } from '../templates/InvoiceData.js';
+import { BrowserManager } from '../pdf/browser/BrowserManager.js';
 import { ImportService } from '../importers/ImportService.js';
 import { CsvImporter } from '../importers/engines/CsvImporter.js';
 import { XlsxImporter } from '../importers/engines/XlsxImporter.js';
@@ -48,9 +50,30 @@ export class AutoInvo {
      * @param data - The data context used to render the template.
      * @param options - Configuration options for the PDF.
      */
-    public async generatePdfFromTemplate(templateHtml: string, data: Record<string, unknown>, options?: PdfOptions): Promise<Buffer> {
+    public async generatePdfFromTemplate(templateHtml: string, data: object, options?: PdfOptions): Promise<Buffer> {
         const renderedHtml = renderTemplate(templateHtml, data);
         return this.pdfService.generate(renderedHtml, options);
+    }
+
+    /**
+     * Generates a PDF from one of the built-in invoice templates.
+     *
+     * @param template - 'minimal', 'modern' or 'corporate'.
+     * @param data - Invoice data injected into the template.
+     * @param options - Configuration options for the PDF.
+     * @throws {TemplateRenderError} If the template is unknown or fails to render.
+     * @throws {PdfGenerationException} If PDF generation fails.
+     */
+    public async generateInvoice(template: BuiltInTemplate, data: InvoiceData, options?: PdfOptions): Promise<Buffer> {
+        return this.generatePdfFromTemplate(loadBuiltInTemplate(template), data, options);
+    }
+
+    /**
+     * Closes the shared headless browser used by the default Puppeteer engine.
+     * Call this when you are done generating PDFs so the Node.js process can exit.
+     */
+    public async close(): Promise<void> {
+        await BrowserManager.closeBrowser();
     }
 
     /**
