@@ -1,8 +1,14 @@
-# Veronica pipeline (veronica.ogom.in). This is a library: nothing is deployed, the pipeline only
-# runs the type check and tests. Publishing to npm is manual (see Releasing in README.md).
-# Tests run as root in the container, where Chrome's sandbox cannot start.
+# Veronica pipeline (veronica.ogom.in). This is a library: nothing is deployed.
+# Test runs on every push (as root, where Chrome's sandbox cannot start). Publish uploads to npm only
+# when the version in package.json is new, so pushes without a version bump publish nothing.
+# NPM_TOKEN is an npm automation token with publish rights for this package.
+secrets: [NPM_TOKEN]
 stages:
   - name: Test
     image: node:22
     run: npm ci && npx puppeteer browsers install chrome --install-deps && npm run typecheck && AUTOINVO_CHROME_NO_SANDBOX=1 npm test
     timeout: 15m
+  - name: Publish
+    image: node:22
+    run: PUPPETEER_SKIP_DOWNLOAD=1 npm ci && if npm view "autoinvo@$(node -p 'require("./package.json").version')" version >/dev/null 2>&1; then echo "Version already on npm, nothing to publish"; else npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN" && npm publish --access public; fi
+    timeout: 10m

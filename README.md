@@ -257,14 +257,22 @@ examples/      runnable example
 docs/          template reference
 ```
 
-The [veronica.yml](veronica.yml) pipeline runs the type check and tests on Veronica.
-
 ### Releasing
+
+Releases are published by the [veronica.yml](veronica.yml) pipeline on Veronica. Every push runs the
+type check and tests; the Publish stage runs `npm publish` only when the version is not on npm yet.
 
 1. Update `version` in `package.json` and [CHANGELOG.md](CHANGELOG.md).
 2. Check what will be published: `npm pack --dry-run`.
-3. Publish: `npm login`, then `npm publish --access public` (`prepublishOnly` type-checks and builds first).
-4. Tag the release: `git tag v0.1.0 && git push origin v0.1.0`.
+3. Merge to `main`. Veronica tests and publishes the new version.
+4. Tag it: `git tag v0.1.0 && git push origin v0.1.0`.
+
+One-time setup: create an npm granular access token with publish rights for `autoinvo` (an automation
+token if your account uses 2FA) and add it to the Veronica project's environment as `NPM_TOKEN`.
+Never commit it.
+
+To publish by hand instead: `npm login`, then `npm publish --access public` (`prepublishOnly`
+type-checks and builds first).
 
 ## Authors
 
