@@ -10,6 +10,7 @@ import {
     type InvoiceData,
 } from '../src/index.js';
 import { loadBuiltInTemplate, renderTemplate } from '../src/templates/TemplateRenderer.js';
+import { BrowserManager } from '../src/pdf/browser/BrowserManager.js';
 
 const data: InvoiceData = {
     company: { name: 'ACME Corp', email: 'billing@acme.com', taxId: '12-345' },
@@ -78,5 +79,27 @@ describe('Column mapping options', () => {
     it('normalizeHeaders is exported and can skip default aliases', () => {
         expect(normalizeHeaders(['Qty', 'Unit Cost'])).toEqual(['quantity', 'unitPrice']);
         expect(normalizeHeaders(['Qty'], { useDefaultAliases: false })).toEqual(['Qty']);
+    });
+});
+
+describe('Shared browser', () => {
+    it('launches Chrome once for concurrent first calls and relaunches after close', async () => {
+        const [a, b] = await Promise.all([BrowserManager.getBrowser(), BrowserManager.getBrowser()]);
+        expect(a).toBe(b);
+        await BrowserManager.closeBrowser();
+        const c = await BrowserManager.getBrowser();
+        expect(c).not.toBe(a);
+        expect(c.connected).toBe(true);
+        await BrowserManager.closeBrowser();
+    }, 60000);
+});
+
+describe('CSV encodings', () => {
+    it('decodes utf16le and latin1 buffers', async () => {
+        const autoinvo = new AutoInvo();
+        const utf16 = await autoinvo.importCsv(Buffer.from('Name\nZoë', 'utf16le'), { encoding: 'utf16le' });
+        const latin1 = await autoinvo.importCsv(Buffer.from('Name\nZoë', 'latin1'), { encoding: 'latin1' });
+        expect(utf16.rows[0]).toEqual({ Name: 'Zoë' });
+        expect(latin1.rows[0]).toEqual({ Name: 'Zoë' });
     });
 });
