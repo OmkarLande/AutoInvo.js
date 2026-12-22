@@ -6,7 +6,7 @@ Invoice generation for Node.js. Import line items from CSV or Excel, map any col
 keys, fill one of three print-ready invoice templates, and get the PDF back as a `Buffer`. Everything
 runs in memory. Works with **TypeScript and JavaScript**, ESM and CommonJS.
 
-> **Status: 0.1.1 (alpha).** Saving to disk and email delivery are planned for 1.2.0.
+> **Status: 0.1.2 (alpha).** Saving to disk and email delivery are planned for 1.2.0.
 > Using Python? Install [`autoinvo` from PyPI](https://pypi.org/project/autoinvo/) ([source](https://github.com/OmkarLande/AutoInvo)).
 
 - [Install](#install)
@@ -267,7 +267,7 @@ type check and tests; the Publish stage runs `npm publish` only when the version
 1. Update `version` in `package.json` and [CHANGELOG.md](CHANGELOG.md).
 2. Check what will be published: `npm pack --dry-run`.
 3. Merge to `main`. Veronica tests and publishes the new version.
-4. Tag it: `git tag v0.1.1 && git push origin v0.1.1`.
+4. Tag it: `git tag v0.1.2 && git push origin v0.1.2`.
 
 One-time setup: create an npm granular access token with publish rights for `autoinvo` (an automation
 token if your account uses 2FA) and add it to the Veronica project's environment as `NPM_TOKEN`.

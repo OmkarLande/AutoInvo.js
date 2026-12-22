@@ -1,4 +1,4 @@
-import * as xlsx from 'xlsx';
+import * as xlsx from '@e965/xlsx';
 import { IDataImporter } from '../contracts/IDataImporter.js';
 import { ImportResult } from '../models/ImportResult.js';
 import { ImportOptions } from '../models/ImportOptions.js';

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import * as xlsx from 'xlsx';
+import * as xlsx from '@e965/xlsx';
 import { AutoInvo } from '../src/core/AutoInvo.js';
 import { ImportError } from '../src/importers/exceptions/ImportError.js';
 
