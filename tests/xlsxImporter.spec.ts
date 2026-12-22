@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import * as xlsx from 'xlsx';
+import * as xlsx from '@e965/xlsx';
 import { XlsxImporter } from '../src/importers/engines/XlsxImporter.js';
 import { ImportError } from '../src/importers/exceptions/ImportError.js';
 

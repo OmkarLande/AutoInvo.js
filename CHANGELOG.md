@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.2
+
+Security release. No API changes.
+
+- Excel files are now read with SheetJS 0.20.3 (`@e965/xlsx`, SheetJS's own release republished on npm). The old
+  `xlsx` 0.18.5 let a crafted file cause prototype pollution or hang the process, and has no fix on npm.
+- Raised the minimum `handlebars`, `papaparse` and `puppeteer` versions to ones without known vulnerabilities.
+
 ## 0.1.1
 
 - README: link to the PyPI package, npm version badge. No code changes.
