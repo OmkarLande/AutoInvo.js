@@ -1,11 +1,13 @@
 # AutoInvo.js
 
+[![npm](https://img.shields.io/npm/v/autoinvo)](https://www.npmjs.com/package/autoinvo)
+
 Invoice generation for Node.js. Import line items from CSV or Excel, map any column names to standard
 keys, fill one of three print-ready invoice templates, and get the PDF back as a `Buffer`. Everything
 runs in memory. Works with **TypeScript and JavaScript**, ESM and CommonJS.
 
 > **Status: 0.1.0 (alpha).** Saving to disk and email delivery are planned for 1.2.0.
-> Using Python? See [AutoInvo](https://github.com/OmkarLande/AutoInvo).
+> Using Python? Install [`autoinvo` from PyPI](https://pypi.org/project/autoinvo/) ([source](https://github.com/OmkarLande/AutoInvo)).
 
 - [Install](#install)
 - [Quick start](#quick-start)
