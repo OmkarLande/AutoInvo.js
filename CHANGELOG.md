@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- README: link to the PyPI package, npm version badge. No code changes.
+
 ## 0.1.0
 
 First release.

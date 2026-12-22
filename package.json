@@ -1,6 +1,6 @@
 {
   "name": "autoinvo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Automated invoice generation: CSV/XLSX import, column mapping, Handlebars invoice templates and in-memory PDF rendering with Puppeteer.",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
